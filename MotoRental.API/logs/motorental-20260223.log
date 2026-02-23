@@ -1,0 +1,531 @@
+2026-02-23 10:27:43.850 -03:00 [ERR] [Microsoft.EntityFrameworkCore.Database.Connection] An error occurred using the connection to database '' on server ''.
+2026-02-23 10:27:43.951 -03:00 [ERR] [Program] Error migrating database. Attempting to ensure created...
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+   at Npgsql.ThrowHelper.ThrowInvalidOperationException(String message)
+   at Npgsql.NpgsqlConnection.Open(Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.OpenAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenDbConnectionAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlHistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlMigrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Program.cs:line 46
+2026-02-23 10:27:43.992 -03:00 [ERR] [Program] Failed to create database
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+   at Npgsql.ThrowHelper.ThrowInvalidOperationException(String message)
+   at Npgsql.NpgsqlConnection.Open(Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.OpenAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenDbConnectionAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlDatabaseCreator.<>c__DisplayClass18_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlDatabaseCreator.<>c__DisplayClass18_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabaseCreator.EnsureCreatedAsync(CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Program.cs:line 55
+2026-02-23 10:27:44.034 -03:00 [INF] [] Application starting...
+2026-02-23 10:27:44.056 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:27:44.230 -03:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: http://localhost:5296
+2026-02-23 10:27:44.252 -03:00 [INF] [Microsoft.Hosting.Lifetime] Application started. Press Ctrl+C to shut down.
+2026-02-23 10:27:44.265 -03:00 [INF] [Microsoft.Hosting.Lifetime] Hosting environment: Development
+2026-02-23 10:27:44.269 -03:00 [INF] [Microsoft.Hosting.Lifetime] Content root path: C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API
+2026-02-23 10:27:48.253 -03:00 [ERR] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] Failed to start MotorcycleRegisteredConsumer. Consumer will not be active
+RabbitMQ.Client.Exceptions.BrokerUnreachableException: None of the specified endpoints were reachable
+ ---> System.AggregateException: One or more errors occurred. (Connection failed, host 127.0.0.1:5672)
+ ---> RabbitMQ.Client.Exceptions.ConnectFailureException: Connection failed, host 127.0.0.1:5672
+ ---> System.Net.Sockets.SocketException (10061): Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.Impl.SocketFactory.ConnectUsingAddressFamilyAsync(IPEndPoint endpoint, Func`2 socketFactory, AddressFamily family, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFactory.OpenAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Impl.SocketFrameHandler.CreateAsync(AmqpTcpEndpoint amqpTcpEndpoint, Func`2 socketFactory, TimeSpan connectionTimeout, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateFrameHandlerAsync(AmqpTcpEndpoint endpoint, CancellationToken cancellationToken)
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.EndpointResolverExtensions.SelectOneAsync[T](IEndpointResolver resolver, Func`3 selector, CancellationToken cancellationToken)
+   at RabbitMQ.Client.Framing.AutorecoveringConnection.CreateAsync(ConnectionConfig config, IEndpointResolver endpoints, CancellationToken cancellationToken)
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at RabbitMQ.Client.ConnectionFactory.CreateConnectionAsync(IEndpointResolver endpointResolver, String clientProvidedName, CancellationToken cancellationToken)
+   at MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Infrastructure\Messaging\MotorcycleRegisteredConsumer.cs:line 50
+2026-02-23 10:33:44.820 -03:00 [INF] [Microsoft.Hosting.Lifetime] Application is shutting down...
+2026-02-23 10:33:52.908 -03:00 [ERR] [Microsoft.EntityFrameworkCore.Database.Connection] An error occurred using the connection to database 'motorental' on server 'tcp://localhost:5432'.
+2026-02-23 10:33:53.002 -03:00 [ERR] [Program] Error migrating database. Attempting to ensure created...
+Npgsql.PostgresException (0x80004005): 28P01: autentica��o do tipo senha falhou para o usu�rio "postgres"
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.AuthenticateSASL(List`1 mechanisms, String username, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Authenticate(String username, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlHistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Migrations.Internal.NpgsqlMigrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Program.cs:line 46
+  Exception data:
+    Severity: FATAL
+    SqlState: 28P01
+    MessageText: autentica��o do tipo senha falhou para o usu�rio "postgres"
+    File: auth.c
+    Line: 320
+    Routine: auth_failed
+2026-02-23 10:33:53.235 -03:00 [ERR] [Program] Failed to create database
+Npgsql.PostgresException (0x80004005): 28P01: autentica��o do tipo senha falhou para o usu�rio "postgres"
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.AuthenticateSASL(List`1 mechanisms, String username, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Authenticate(String username, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlDatabaseCreator.<>c__DisplayClass18_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlDatabaseCreator.<>c__DisplayClass18_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabaseCreator.EnsureCreatedAsync(CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Program.cs:line 55
+  Exception data:
+    Severity: FATAL
+    SqlState: 28P01
+    MessageText: autentica��o do tipo senha falhou para o usu�rio "postgres"
+    File: auth.c
+    Line: 320
+    Routine: auth_failed
+2026-02-23 10:33:53.272 -03:00 [INF] [] Application starting...
+2026-02-23 10:33:53.289 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:33:53.491 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer started and listening on queue: motorcycle-registered
+2026-02-23 10:34:57.130 -03:00 [ERR] [Microsoft.EntityFrameworkCore.Database.Connection] An error occurred using the connection to database 'motorental' on server 'tcp://localhost:5432'.
+2026-02-23 10:35:00.700 -03:00 [INF] [Program] Database migrated successfully
+2026-02-23 10:35:00.708 -03:00 [INF] [] Application starting...
+2026-02-23 10:35:00.723 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:35:00.941 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer started and listening on queue: motorcycle-registered
+2026-02-23 10:35:18.779 -03:00 [INF] [Program] Database migrated successfully
+2026-02-23 10:35:18.876 -03:00 [INF] [] Application starting...
+2026-02-23 10:35:18.896 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:35:19.080 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer started and listening on queue: motorcycle-registered
+2026-02-23 10:35:46.463 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET / responded 404 in 0.9934 ms
+2026-02-23 10:35:56.157 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET / responded 404 in 0.0452 ms
+2026-02-23 10:43:33.000 -03:00 [WRN] [LuckyPennySoftware.MediatR.License] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-02-23 10:43:33.031 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] GET /motos - Querying motorcycles, plate filter: none
+2026-02-23 10:43:33.040 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling GetMotorcyclesQuery
+2026-02-23 10:43:33.049 -03:00 [INF] [MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler] Querying motorcycles with plate filter: none
+2026-02-23 10:43:33.649 -03:00 [ERR] [Microsoft.EntityFrameworkCore.Database.Command] Failed executing DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT m.id, m.created_at, m.license_plate, m.model, m.year
+FROM motorcycles AS m
+2026-02-23 10:43:33.687 -03:00 [ERR] [Microsoft.EntityFrameworkCore.Query] An exception occurred while iterating over the results of a query for context type 'MotoRental.Infrastructure.Persistence.ApplicationDbContext'.
+Npgsql.PostgresException (0x80004005): 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERRO
+    SqlState: 42P01
+    MessageText: relação "motorcycles" não existe
+    Position: 67
+    File: parse_relation.c
+    Line: 1469
+    Routine: parserOpenTable
+Npgsql.PostgresException (0x80004005): 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: ERRO
+    SqlState: 42P01
+    MessageText: relação "motorcycles" não existe
+    Position: 67
+    File: parse_relation.c
+    Line: 1469
+    Routine: parserOpenTable
+2026-02-23 10:43:33.714 -03:00 [ERR] [MotoRental.Application.Behaviors.LoggingBehavior] Error handling GetMotorcyclesQuery
+Npgsql.PostgresException (0x80004005): 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at MotoRental.Infrastructure.Persistence.Repositories.MotorcycleRepository.GetAllAsync(String licensePlate, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Infrastructure\Persistence\Repositories\MotorcycleRepository.cs:line 30
+   at MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler.Handle(GetMotorcyclesQuery request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Queries\Motorcycles\GetMotorcyclesHandler.cs:line 16
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 19
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+  Exception data:
+    Severity: ERRO
+    SqlState: 42P01
+    MessageText: relação "motorcycles" não existe
+    Position: 67
+    File: parse_relation.c
+    Line: 1469
+    Routine: parserOpenTable
+2026-02-23 10:43:33.758 -03:00 [ERR] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /motos responded 500 in 845.6018 ms
+Npgsql.PostgresException (0x80004005): 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at MotoRental.Infrastructure.Persistence.Repositories.MotorcycleRepository.GetAllAsync(String licensePlate, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Infrastructure\Persistence\Repositories\MotorcycleRepository.cs:line 30
+   at MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler.Handle(GetMotorcyclesQuery request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Queries\Motorcycles\GetMotorcyclesHandler.cs:line 16
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 19
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.GetAll(String placa, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 39
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+  Exception data:
+    Severity: ERRO
+    SqlState: 42P01
+    MessageText: relação "motorcycles" não existe
+    Position: 67
+    File: parse_relation.c
+    Line: 1469
+    Routine: parserOpenTable
+2026-02-23 10:43:33.804 -03:00 [ERR] [MotoRental.API.Middleware.GlobalExceptionMiddleware] Unhandled exception occurred: 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+Npgsql.PostgresException (0x80004005): 42P01: relação "motorcycles" não existe
+
+POSITION: 67
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at MotoRental.Infrastructure.Persistence.Repositories.MotorcycleRepository.GetAllAsync(String licensePlate, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Infrastructure\Persistence\Repositories\MotorcycleRepository.cs:line 30
+   at MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler.Handle(GetMotorcyclesQuery request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Queries\Motorcycles\GetMotorcyclesHandler.cs:line 16
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 19
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.GetAll(String placa, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 39
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at MotoRental.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Middleware\GlobalExceptionMiddleware.cs:line 14
+  Exception data:
+    Severity: ERRO
+    SqlState: 42P01
+    MessageText: relação "motorcycles" não existe
+    Position: 67
+    File: parse_relation.c
+    Line: 1469
+    Routine: parserOpenTable
+2026-02-23 10:45:53.833 -03:00 [INF] [Program] Database migrated successfully
+2026-02-23 10:45:53.904 -03:00 [INF] [] Application starting...
+2026-02-23 10:45:53.925 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:45:54.108 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer started and listening on queue: motorcycle-registered
+2026-02-23 10:50:09.912 -03:00 [INF] [Program] Database migrated successfully
+2026-02-23 10:50:10.008 -03:00 [INF] [] Application starting...
+2026-02-23 10:50:10.067 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer starting...
+2026-02-23 10:50:10.279 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] MotorcycleRegisteredConsumer started and listening on queue: motorcycle-registered
+2026-02-23 10:52:21.227 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET / responded 404 in 1.1964 ms
+2026-02-23 10:52:22.341 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET / responded 404 in 0.0588 ms
+2026-02-23 10:52:29.698 -03:00 [WRN] [LuckyPennySoftware.MediatR.License] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-02-23 10:52:29.720 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] GET /motos - Querying motorcycles, plate filter: none
+2026-02-23 10:52:29.738 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling GetMotorcyclesQuery
+2026-02-23 10:52:29.752 -03:00 [INF] [MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler] Querying motorcycles with plate filter: none
+2026-02-23 10:52:30.435 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled GetMotorcyclesQuery successfully
+2026-02-23 10:52:30.495 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /motos responded 200 in 875.3462 ms
+2026-02-23 10:54:20.281 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] GET /motos - Querying motorcycles, plate filter: ABC-1234
+2026-02-23 10:54:20.287 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling GetMotorcyclesQuery
+2026-02-23 10:54:20.294 -03:00 [INF] [MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler] Querying motorcycles with plate filter: ABC-1234
+2026-02-23 10:54:20.691 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled GetMotorcyclesQuery successfully
+2026-02-23 10:54:20.696 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /motos responded 200 in 425.3904 ms
+2026-02-23 10:54:32.959 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] POST /motos - Creating motorcycle: moto-001
+2026-02-23 10:54:33.001 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateMotorcycleCommand
+2026-02-23 10:54:33.043 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] RabbitMQ connection established successfully
+2026-02-23 10:54:33.050 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Creating motorcycle with id moto-001, plate ABC-1234
+2026-02-23 10:54:33.574 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Publishing MotorcycleRegisteredEvent for motorcycle moto-001, year 2025
+2026-02-23 10:54:33.623 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Publishing message to queue motorcycle-registered: {"MotorcycleId":"moto-001","Model":"Honda CG 160","LicensePlate":"ABC-1234","Year":2025,"OccurredOn":"2026-02-23T13:54:33.1052823Z"}
+2026-02-23 10:54:33.645 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Message published to queue motorcycle-registered successfully
+2026-02-23 10:54:33.649 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Motorcycle moto-001 created successfully
+2026-02-23 10:54:33.665 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled CreateMotorcycleCommand successfully
+2026-02-23 10:54:33.669 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] Received motorcycle registered event: {"MotorcycleId":"moto-001","Model":"Honda CG 160","LicensePlate":"ABC-1234","Year":2025,"OccurredOn":"2026-02-23T13:54:33.1052823Z"}
+2026-02-23 10:54:33.672 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /motos responded 201 in 765.9442 ms
+2026-02-23 10:55:40.413 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] POST /motos - Creating motorcycle: moto-001
+2026-02-23 10:55:40.420 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateMotorcycleCommand
+2026-02-23 10:55:40.425 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Creating motorcycle with id moto-001, plate ABC-1234
+2026-02-23 10:55:40.537 -03:00 [WRN] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Duplicate license plate attempted: ABC-1234
+2026-02-23 10:55:40.542 -03:00 [ERR] [MotoRental.Application.Behaviors.LoggingBehavior] Error handling CreateMotorcycleCommand
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+2026-02-23 10:55:40.569 -03:00 [ERR] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /motos responded 500 in 157.1226 ms
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.Create(CreateMotorcycleRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-02-23 10:55:40.604 -03:00 [ERR] [MotoRental.API.Middleware.GlobalExceptionMiddleware] Unhandled exception occurred: Dados inválidos
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.Create(CreateMotorcycleRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at MotoRental.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Middleware\GlobalExceptionMiddleware.cs:line 14
+2026-02-23 11:44:40.621 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] GET /motos - Querying motorcycles, plate filter: none
+2026-02-23 11:44:40.634 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling GetMotorcyclesQuery
+2026-02-23 11:44:40.655 -03:00 [INF] [MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler] Querying motorcycles with plate filter: none
+2026-02-23 11:44:40.810 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled GetMotorcyclesQuery successfully
+2026-02-23 11:44:40.827 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /motos responded 200 in 214.1428 ms
+2026-02-23 11:44:54.240 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] POST /motos - Creating motorcycle: moto-002
+2026-02-23 11:44:54.262 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateMotorcycleCommand
+2026-02-23 11:44:54.268 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Creating motorcycle with id moto-002, plate ABC-1234
+2026-02-23 11:44:54.302 -03:00 [WRN] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Duplicate license plate attempted: ABC-1234
+2026-02-23 11:44:54.338 -03:00 [ERR] [MotoRental.Application.Behaviors.LoggingBehavior] Error handling CreateMotorcycleCommand
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+2026-02-23 11:44:54.368 -03:00 [ERR] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /motos responded 500 in 139.0208 ms
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.Create(CreateMotorcycleRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-02-23 11:44:54.406 -03:00 [ERR] [MotoRental.API.Middleware.GlobalExceptionMiddleware] Unhandled exception occurred: Dados inválidos
+MotoRental.Domain.Exceptions.DuplicateException: Dados inválidos
+   at MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler.Handle(CreateMotorcycleCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Motorcycles\CreateMotorcycleHandler.cs:line 28
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.Create(CreateMotorcycleRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at MotoRental.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Middleware\GlobalExceptionMiddleware.cs:line 14
+2026-02-23 11:45:09.270 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] POST /motos - Creating motorcycle: moto-002
+2026-02-23 11:45:09.297 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateMotorcycleCommand
+2026-02-23 11:45:09.302 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Creating motorcycle with id moto-002, plate ABC-3423
+2026-02-23 11:45:09.335 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Publishing MotorcycleRegisteredEvent for motorcycle moto-002, year 2025
+2026-02-23 11:45:09.388 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Publishing message to queue motorcycle-registered: {"MotorcycleId":"moto-002","Model":"Honda CG 160","LicensePlate":"ABC-3423","Year":2025,"OccurredOn":"2026-02-23T14:45:09.3093742Z"}
+2026-02-23 11:45:09.407 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Message published to queue motorcycle-registered successfully
+2026-02-23 11:45:09.424 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Motorcycle moto-002 created successfully
+2026-02-23 11:45:09.422 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] Received motorcycle registered event: {"MotorcycleId":"moto-002","Model":"Honda CG 160","LicensePlate":"ABC-3423","Year":2025,"OccurredOn":"2026-02-23T14:45:09.3093742Z"}
+2026-02-23 11:45:09.437 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled CreateMotorcycleCommand successfully
+2026-02-23 11:45:09.467 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /motos responded 201 in 197.7033 ms
+2026-02-23 11:45:16.999 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] GET /motos - Querying motorcycles, plate filter: none
+2026-02-23 11:45:17.003 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling GetMotorcyclesQuery
+2026-02-23 11:45:17.007 -03:00 [INF] [MotoRental.Application.Queries.Motorcycles.GetMotorcyclesHandler] Querying motorcycles with plate filter: none
+2026-02-23 11:45:17.018 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled GetMotorcyclesQuery successfully
+2026-02-23 11:45:17.029 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /motos responded 200 in 30.2246 ms
+2026-02-23 11:45:29.924 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] POST /motos - Creating motorcycle: moto-003
+2026-02-23 11:45:29.931 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateMotorcycleCommand
+2026-02-23 11:45:29.937 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Creating motorcycle with id moto-003, plate ABC-34D3
+2026-02-23 11:45:29.960 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Publishing MotorcycleRegisteredEvent for motorcycle moto-003, year 2024
+2026-02-23 11:45:29.968 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Publishing message to queue motorcycle-registered: {"MotorcycleId":"moto-003","Model":"Honda CG 160","LicensePlate":"ABC-34D3","Year":2024,"OccurredOn":"2026-02-23T14:45:29.951052Z"}
+2026-02-23 11:45:29.985 -03:00 [INF] [MotoRental.Infrastructure.Messaging.RabbitMqPublisher] Message published to queue motorcycle-registered successfully
+2026-02-23 11:45:29.992 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] Received motorcycle registered event: {"MotorcycleId":"moto-003","Model":"Honda CG 160","LicensePlate":"ABC-34D3","Year":2024,"OccurredOn":"2026-02-23T14:45:29.951052Z"}
+2026-02-23 11:45:29.992 -03:00 [INF] [MotoRental.Application.Commands.Motorcycles.CreateMotorcycleHandler] Motorcycle moto-003 created successfully
+2026-02-23 11:45:30.002 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] Motorcycle year is 2024! Storing notification for motorcycle moto-003
+2026-02-23 11:45:30.005 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handled CreateMotorcycleCommand successfully
+2026-02-23 11:45:30.026 -03:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /motos responded 201 in 102.0013 ms
+2026-02-23 11:45:30.135 -03:00 [INF] [MotoRental.Infrastructure.Messaging.MotorcycleRegisteredConsumer] 2024 motorcycle notification stored successfully for moto-003
+2026-02-23 11:45:49.889 -03:00 [INF] [MotoRental.API.Controllers.MotorcyclesController] PUT /motos/moto-001/placa - Updating license plate
+2026-02-23 11:45:49.915 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling UpdateLicensePlateCommand
+2026-02-23 11:45:49.935 -03:00 [WRN] [MotoRental.Application.Behaviors.ValidationBehavior] Validation failed for UpdateLicensePlateCommand: ["A placa deve estar no formato válido do padrão Mercosul (ex: ABC1D23)."]
+2026-02-23 11:45:49.946 -03:00 [ERR] [MotoRental.Application.Behaviors.LoggingBehavior] Error handling UpdateLicensePlateCommand
+MotoRental.Domain.Exceptions.BusinessRuleException: Dados inválidos
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 34
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+2026-02-23 11:45:49.955 -03:00 [ERR] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP PUT /motos/moto-001/placa responded 500 in 104.0960 ms
+MotoRental.Domain.Exceptions.BusinessRuleException: Dados inválidos
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 34
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.UpdateLicensePlate(String id, UpdateLicensePlateRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 71
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-02-23 11:45:49.968 -03:00 [ERR] [MotoRental.API.Middleware.GlobalExceptionMiddleware] Unhandled exception occurred: Dados inválidos
+MotoRental.Domain.Exceptions.BusinessRuleException: Dados inválidos
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 34
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.MotorcyclesController.UpdateLicensePlate(String id, UpdateLicensePlateRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\MotorcyclesController.cs:line 71
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at MotoRental.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Middleware\GlobalExceptionMiddleware.cs:line 14
+2026-02-23 13:19:04.787 -03:00 [INF] [MotoRental.API.Controllers.RentalsController] POST /locacao - Creating rental for driver: entregador-001, moto: moto-001
+2026-02-23 13:19:04.824 -03:00 [INF] [MotoRental.Application.Behaviors.LoggingBehavior] Handling CreateRentalCommand
+2026-02-23 13:19:04.885 -03:00 [INF] [MotoRental.Application.Commands.Rentals.CreateRentalHandler] Creating rental for driver entregador-001, motorcycle moto-001, plan 7 days
+2026-02-23 13:19:05.087 -03:00 [WRN] [MotoRental.Application.Commands.Rentals.CreateRentalHandler] Delivery driver entregador-001 not found
+2026-02-23 13:19:05.097 -03:00 [ERR] [MotoRental.Application.Behaviors.LoggingBehavior] Error handling CreateRentalCommand
+MotoRental.Domain.Exceptions.NotFoundException: Dados inválidos
+   at MotoRental.Application.Commands.Rentals.CreateRentalHandler.Handle(CreateRentalCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Rentals\CreateRentalHandler.cs:line 29
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+2026-02-23 13:19:05.113 -03:00 [ERR] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST /locacao responded 500 in 398.9274 ms
+MotoRental.Domain.Exceptions.NotFoundException: Dados inválidos
+   at MotoRental.Application.Commands.Rentals.CreateRentalHandler.Handle(CreateRentalCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Rentals\CreateRentalHandler.cs:line 29
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.RentalsController.Create(CreateRentalRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\RentalsController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-02-23 13:19:05.144 -03:00 [ERR] [MotoRental.API.Middleware.GlobalExceptionMiddleware] Unhandled exception occurred: Dados inválidos
+MotoRental.Domain.Exceptions.NotFoundException: Dados inválidos
+   at MotoRental.Application.Commands.Rentals.CreateRentalHandler.Handle(CreateRentalCommand command, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Commands\Rentals\CreateRentalHandler.cs:line 29
+   at MotoRental.Application.Behaviors.ValidationBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\ValidationBehavior.cs:line 37
+   at MotoRental.Application.Behaviors.LoggingBehavior`2.Handle(TRequest request, RequestHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.Application\Behaviors\LoggingBehavior.cs:line 19
+   at MotoRental.API.Controllers.RentalsController.Create(CreateRentalRequest request, CancellationToken cancellationToken) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Controllers\RentalsController.cs:line 25
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Logged|12_1(ControllerActionInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at MotoRental.API.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\snwwt\RiderProjects\MotoRental\MotoRental.API\Middleware\GlobalExceptionMiddleware.cs:line 14

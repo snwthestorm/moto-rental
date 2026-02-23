@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.Domain", "MotoRental.Domain\MotoRental.Domain.csproj", "{38019135-9C54-4E7F-8CB4-F5F365720AA7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.Application", "MotoRental.Application\MotoRental.Application.csproj", "{CD916D6F-F48C-4CAE-9E4D-751E6993997A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.Infrastructure", "MotoRental.Infrastructure\MotoRental.Infrastructure.csproj", "{004FA668-C66A-49FC-B592-E679BEB4BB27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.API", "MotoRental.API\MotoRental.API.csproj", "{45BF32A5-8583-4B9E-AD9A-5CDDC98FECF1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.Tests.Unit", "MotoRental.Tests.Unit\MotoRental.Tests.Unit.csproj", "{F7FAAFF3-D629-4ACD-B26E-2134F1240B8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoRental.Tests.Integration", "MotoRental.Tests.Integration\MotoRental.Tests.Integration.csproj", "{F7617DBB-3680-41A9-9D53-6F9ED4AE4605}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{38019135-9C54-4E7F-8CB4-F5F365720AA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38019135-9C54-4E7F-8CB4-F5F365720AA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38019135-9C54-4E7F-8CB4-F5F365720AA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38019135-9C54-4E7F-8CB4-F5F365720AA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD916D6F-F48C-4CAE-9E4D-751E6993997A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD916D6F-F48C-4CAE-9E4D-751E6993997A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD916D6F-F48C-4CAE-9E4D-751E6993997A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD916D6F-F48C-4CAE-9E4D-751E6993997A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{004FA668-C66A-49FC-B592-E679BEB4BB27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{004FA668-C66A-49FC-B592-E679BEB4BB27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{004FA668-C66A-49FC-B592-E679BEB4BB27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{004FA668-C66A-49FC-B592-E679BEB4BB27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45BF32A5-8583-4B9E-AD9A-5CDDC98FECF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45BF32A5-8583-4B9E-AD9A-5CDDC98FECF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45BF32A5-8583-4B9E-AD9A-5CDDC98FECF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45BF32A5-8583-4B9E-AD9A-5CDDC98FECF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7FAAFF3-D629-4ACD-B26E-2134F1240B8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7FAAFF3-D629-4ACD-B26E-2134F1240B8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7FAAFF3-D629-4ACD-B26E-2134F1240B8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7FAAFF3-D629-4ACD-B26E-2134F1240B8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7617DBB-3680-41A9-9D53-6F9ED4AE4605}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7617DBB-3680-41A9-9D53-6F9ED4AE4605}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7617DBB-3680-41A9-9D53-6F9ED4AE4605}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7617DBB-3680-41A9-9D53-6F9ED4AE4605}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

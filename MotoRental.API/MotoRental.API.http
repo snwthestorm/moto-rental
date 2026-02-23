@@ -1,0 +1,92 @@
+### ============================================================
+### MOTOS
+### ============================================================
+
+### POST /motos - Cadastrar uma nova moto
+POST {{MotoRental.API_HostAddress}}/motos
+Content-Type: application/json
+
+{
+  "identificador": "moto-003",
+  "ano": 2024,
+  "modelo": "Honda CG 160",
+  "placa": "ABC-34D3"
+}
+
+### GET /motos - Consultar motos existentes (sem filtro)
+GET {{MotoRental.API_HostAddress}}/motos
+Accept: application/json
+
+### GET /motos?placa= - Consultar motos por placa
+GET {{MotoRental.API_HostAddress}}/motos?placa=ABC-1234
+Accept: application/json
+
+### GET /motos/{id} - Consultar moto por id
+GET {{MotoRental.API_HostAddress}}/motos/moto-001
+Accept: application/json
+
+### PUT /motos/{id}/placa - Modificar placa de uma moto
+PUT {{MotoRental.API_HostAddress}}/motos/moto-001/placa
+Content-Type: application/json
+
+{
+  "placa": "XYZ-9876"
+}
+
+### DELETE /motos/{id} - Remover uma moto
+DELETE {{MotoRental.API_HostAddress}}/motos/moto-001
+
+### ============================================================
+### ENTREGADORES
+### ============================================================
+
+### POST /entregadores - Cadastrar entregador
+POST {{MotoRental.API_HostAddress}}/entregadores
+Content-Type: application/json
+
+{
+  "identificador": "entregador-001",
+  "nome": "João Silva",
+  "cnpj": "12345678000195",
+  "data_nascimento": "1990-03-15T00:00:00",
+  "numero_cnh": "12345678900",
+  "tipo_cnh": "A",
+  "imagem_cnh": ""
+}
+
+### POST /entregadores/{id}/cnh - Enviar foto da CNH
+POST {{MotoRental.API_HostAddress}}/entregadores/entregador-001/cnh
+Content-Type: application/json
+
+{
+  "imagem_cnh": "base64_encoded_image_string_here"
+}
+
+### ============================================================
+### LOCAÇÃO
+### ============================================================
+
+### POST /locacao - Alugar uma moto
+POST {{MotoRental.API_HostAddress}}/locacao
+Content-Type: application/json
+
+{
+  "entregador_id": "entregador-001",
+  "moto_id": "moto-001",
+  "data_inicio": "2024-01-15T00:00:00",
+  "data_termino": "2024-01-22T00:00:00",
+  "data_previsao_termino": "2024-01-22T00:00:00",
+  "plano": 7
+}
+
+### GET /locacao/{id} - Consultar locação por id
+GET {{MotoRental.API_HostAddress}}/locacao/rental-001
+Accept: application/json
+
+### PUT /locacao/{id}/devolucao - Informar devolução
+PUT {{MotoRental.API_HostAddress}}/locacao/rental-001/devolucao
+Content-Type: application/json
+
+{
+  "data_devolucao": "2024-01-20T00:00:00"
+}
